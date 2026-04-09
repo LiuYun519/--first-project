@@ -1,1 +1,10 @@
+git clone 你的仓库地址
+cd 仓库名
 
+touch LY.txt
+# 或编辑文件写入内容
+echo "测试内容" > LY.txt
+
+git add LY.txt
+git commit -m "feat: 新建LY.txt文件"
+git push origin main
