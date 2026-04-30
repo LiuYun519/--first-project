@@ -1,0 +1,589 @@
+{
+  "info": {
+    "_postman_id": "2b8153cf-c46e-4493-85b6-dec6c7f25a3a",
+    "name": "iHRM 人力资源管理系统",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53602973",
+    "_collection_link": "https://go.postman.co/collection/53602973-2b8153cf-c46e-4493-85b6-dec6c7f25a3a?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "登录模块",
+      "item": [
+        {
+          "name": "login_01_",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "//断言响应状态码为200\r",
+                  "pm.test(\"断言响应状态码为200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "//断言响应消息success=true\r",
+                  "pm.test(\"断言响应消息success=true\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.success).to.eql(true);\r",
+                  "});\r",
+                  "//断言响应消息code=10000\r",
+                  "pm.test(\"断言响应消息code=10000\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.code).to.eql(10000);\r",
+                  "});\r",
+                  "//断言响应消息message=\"操作成功！\"\r",
+                  "pm.test(\"断言响应消息message='操作成功！'\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.message).to.eql(\"操作成功！\");\r",
+                  "});\r",
+                  "//处理token数据，解决后续接口登录状态依赖性问题\r",
+                  "var jsonData = pm.response.json();\r",
+                  "pm.environment.set(\"token\", \"Bearer \" + jsonData.data);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"mobile\":\"13800000002\",\r\n    \"password\":\"929itheima.CN032@.20260423\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base-url}}/api/sys/login",
+              "host": [
+                "{{base-url}}"
+              ],
+              "path": [
+                "api",
+                "sys",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "login_02_",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "//断言响应状态码为200\r",
+                  "pm.test(\"断言响应状态码为200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "//断言响应消息success=false\r",
+                  "pm.test(\"断言响应消息success=false\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.success).to.eql(false);\r",
+                  "});\r",
+                  "\r",
+                  "//断言响应消息code=20001\r",
+                  "pm.test(\"断言响应消息code=20001\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.code).to.eql(20001);\r",
+                  "});\r",
+                  "\r",
+                  "//断言响应消息message=\"用户名或密码错误\"\r",
+                  "pm.test(\"断言响应消息message='用户名或密码错误'\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.message).to.eql(\"用户名或密码错误\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"mobile\":\"138@asd\",\r\n    \"password\":\"929itheima.CN032@.20260423\"\r\n}"
+            },
+            "url": {
+              "raw": "{{base-url}}/api/sys/login",
+              "host": [
+                "{{base-url}}"
+              ],
+              "path": [
+                "api",
+                "sys",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "员工管理模块",
+      "item": [
+        {
+          "name": "manage_emp_01",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "//断言响应状态码为200\r",
+                  "pm.test(\"断言响应状态码为200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "//断言响应消息success=true\r",
+                  "pm.test(\"断言响应消息success=true\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.success).to.eql(true);\r",
+                  "});\r",
+                  "\r",
+                  "//断言响应消息code=10000\r",
+                  "pm.test(\"断言响应消息code=10000\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.code).to.eql(10000);\r",
+                  "});\r",
+                  "\r",
+                  "//断言响应消息message=\"操作成功！\"\r",
+                  "pm.test(\"断言响应消息message='操作成功！'\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.message).to.eql(\"操作成功！\");\r",
+                  "});\r",
+                  "\r",
+                  "// 获取员工id\r",
+                  "var emp_id = pm.response.json().data.rows[0].id\r",
+                  "console.log(emp_id)\r",
+                  "// 将获取的员工id设置为环境变量\r",
+                  "pm.environment.set(\"env_emp_id\",emp_id)"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base-url}}/api/sys/user?page=2&size=1",
+              "host": [
+                "{{base-url}}"
+              ],
+              "path": [
+                "api",
+                "sys",
+                "user"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "2"
+                },
+                {
+                  "key": "size",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "manage_emp_02",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "//断言响应状态码为200\r",
+                  "pm.test(\"断言响应状态码为200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "//断言响应消息success=false\r",
+                  "pm.test(\"断言响应消息success=false\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.success).to.eql(false);\r",
+                  "});\r",
+                  "\r",
+                  "//断言响应消息code=99999\r",
+                  "pm.test(\"断言响应消息code=99999\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.code).to.eql(99999);\r",
+                  "});\r",
+                  "\r",
+                  "//断言响应消息message=\"抱歉，系统繁忙，请稍后重试！\"\r",
+                  "pm.test(\"断言响应消息message='抱歉，系统繁忙，请稍后重试！'\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.message).to.eql(\"抱歉，系统繁忙，请稍后重试！\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"mobile\":\"138@asd\",\r\n    \"password\":\"929itheima.CN032@.20260423\"\r\n}"
+            },
+            "url": {
+              "raw": "{{base-url}}/api/sys/user",
+              "host": [
+                "{{base-url}}"
+              ],
+              "path": [
+                "api",
+                "sys",
+                "user"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "add_emp_01",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "//断言响应状态码为200\r",
+                  "pm.test(\"断言响应状态码为200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "//断言响应消息success=true\r",
+                  "pm.test(\"断言响应消息success=true\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.success).to.eql(true);\r",
+                  "});\r",
+                  "\r",
+                  "//断言响应消息code=10000\r",
+                  "pm.test(\"断言响应消息code=10000\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.code).to.eql(10000);\r",
+                  "});\r",
+                  "\r",
+                  "//断言响应消息message=\"操作成功！\"\r",
+                  "pm.test(\"断言响应消息message='操作成功！'\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.message).to.eql(\"操作成功！\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"小明\",\r\n    \"mobile\": \"17212347688\",\r\n    \"workNumber\": \"220419\",\r\n    \"timeOfEntry\": \"2022-07-12\",\r\n    \"formOfEmployment\": 1,\r\n    \"departmentName\": \"研发部\",\r\n    \"departmentId\": \"1412421425733664777\",\r\n    \"correctionTime\": \"2022-12-12T16:00:00.000Z\"\r\n}"
+            },
+            "url": {
+              "raw": "{{base-url}}/api/sys/user",
+              "host": [
+                "{{base-url}}"
+              ],
+              "path": [
+                "api",
+                "sys",
+                "user"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "add_emp_02",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "//断言响应状态码为200\r",
+                  "pm.test(\"断言响应状态码为200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "//断言响应消息success=false\r",
+                  "pm.test(\"断言响应消息success=false\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.success).to.eql(false);\r",
+                  "});\r",
+                  "\r",
+                  "//断言响应消息code=99999\r",
+                  "pm.test(\"断言响应消息code=99999\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.code).to.eql(99999);\r",
+                  "});\r",
+                  "\r",
+                  "//断言响应消息message=\"抱歉，系统繁忙，请稍后重试！\"\r",
+                  "pm.test(\"断言响应消息message='抱歉，系统繁忙，请稍后重试！'\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.message).to.eql(\"抱歉，系统繁忙，请稍后重试！\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"小李\",\r\n    \"workNumber\": \"220419\",\r\n    \"timeOfEntry\": \"2022-07-12\",\r\n    \"formOfEmployment\": 1,\r\n    \"departmentName\": \"研发部\",\r\n    \"departmentId\": \"1412421425733664777\",\r\n    \"correctionTime\": \"2022-12-12T16:00:00.000Z\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base-url}}/api/sys/user",
+              "host": [
+                "{{base-url}}"
+              ],
+              "path": [
+                "api",
+                "sys",
+                "user"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "select_emp_01_",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "//断言响应状态码为200\r",
+                  "pm.test(\"断言响应状态码为200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "//断言响应消息success=true\r",
+                  "pm.test(\"断言响应消息success=true\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.success).to.eql(true);\r",
+                  "});\r",
+                  "\r",
+                  "//断言响应消息code=10000\r",
+                  "pm.test(\"断言响应消息code=10000\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.code).to.eql(10000);\r",
+                  "});\r",
+                  "\r",
+                  "//断言响应消息message=\"操作成功！\"\r",
+                  "pm.test(\"断言响应消息message='操作成功！'\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.message).to.eql(\"操作成功！\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              },
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"小李\",\r\n    \"workNumber\": \"220419\",\r\n    \"timeOfEntry\": \"2022-07-12\",\r\n    \"formOfEmployment\": 1,\r\n    \"departmentName\": \"研发部\",\r\n    \"departmentId\": \"1412421425733664777\",\r\n    \"correctionTime\": \"2022-12-12T16:00:00.000Z\"\r\n}"
+            },
+            "url": {
+              "raw": "{{base-url}}/api/sys/user/{{env_emp_id}}",
+              "host": [
+                "{{base-url}}"
+              ],
+              "path": [
+                "api",
+                "sys",
+                "user",
+                "{{env_emp_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "select_emp_02_",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "//断言响应状态码为200\r",
+                  "pm.test(\"断言响应状态码为200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "//断言响应消息success=false\r",
+                  "pm.test(\"断言响应消息success=false\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.success).to.eql(false);\r",
+                  "});\r",
+                  "\r",
+                  "//断言响应消息code=99999\r",
+                  "pm.test(\"断言响应消息code=99999\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.code).to.eql(99999);\r",
+                  "});\r",
+                  "\r",
+                  "//断言响应消息message=\"抱歉，系统繁忙，请稍后重试！\"\r",
+                  "pm.test(\"断言响应消息message='抱歉，系统繁忙，请稍后重试！'\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData.message).to.eql(\"抱歉，系统繁忙，请稍后重试！\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              },
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"小李\",\r\n    \"workNumber\": \"220419\",\r\n    \"timeOfEntry\": \"2022-07-12\",\r\n    \"formOfEmployment\": 1,\r\n    \"departmentName\": \"研发部\",\r\n    \"departmentId\": \"1412421425733664777\",\r\n    \"correctionTime\": \"2022-12-12T16:00:00.000Z\"\r\n}"
+            },
+            "url": {
+              "raw": "{{base-url}}/api/sys/user/?id=1066370498633486337",
+              "host": [
+                "{{base-url}}"
+              ],
+              "path": [
+                "api",
+                "sys",
+                "user",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1066370498633486337"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
